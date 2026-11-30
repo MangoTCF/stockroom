@@ -1,0 +1,22 @@
+Set when buildings restock cargo through factory connections. Stockroom covers shops, pubs, hotels, orphanages, prisons and container packing facilities.
+
+Set per-resource defaults in The Republic Ledger under Mods → Stockroom → Settings, or edit the INI. Use the restock settings button on a building's toolbar to override defaults for that building. On crowded toolbars, use «…». A threshold of 0 disables the pull, and 250 uses the game's threshold. Building overrides are written when you save your republic.
+
+Requires the 64-bit Steam game 1.2.0.9, TesmioLoader 0.4.6 and Panel Foundry 0.4.4. The Republic Ledger 0.4.2 provides the global settings menu. Open TesmioLauncher and enable the plugins there.
+
+[url=https://github.com/MangoTCF/stockroom]Source code on GitHub[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3848398706]Panel Foundry[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3773169177]TesmioLoader[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3848399620]The Republic Ledger[/url]
+
+[h2]Описание на русском[/h2]
+Настройте запасы, при которых здания пополняются по заводским соединениям. Stockroom поддерживает магазины, пивные, гостиницы, детские дома, тюрьмы и предприятия по упаковке контейнеров.
+
+Задайте общие пороги по ресурсам в меню «Моды» → Stockroom → «Настройки» (The Republic Ledger) или в INI. Для отдельного здания откройте настройки пополнения на панели действий. Если кнопки нет на первой странице, нажмите «…». Порог 0 отключает пополнение, а 250 возвращает порог игры. Настройки зданий записываются при сохранении республики.
+
+Нужны 64-битная Steam-версия игры 1.2.0.9, TesmioLoader 0.4.6 и Panel Foundry 0.4.4. The Republic Ledger 0.4.2 нужен для общих настроек в меню игры. Запустите TesmioLauncher и включите плагины.
+
+[url=https://github.com/MangoTCF/stockroom]Исходный код на GitHub[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3848398706]Panel Foundry[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3773169177]TesmioLoader[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3848399620]The Republic Ledger[/url]

@@ -51,9 +51,9 @@ inline float resourceLimit(const Storage& storage, const Cargo& cargo)
     return full;
 }
 
-inline bool pullAllowed(const Storage& storage, const Cargo& cargo, float batch, float stock, int thresholdKg)
+inline bool pullAllowed(const Storage& storage, const Cargo& cargo, float batch, float stockCutoff, int thresholdKg)
 {
-    if (thresholdKg == kStockThresholdKg) return cargo.amount < stock + cargo.extra;
+    if (thresholdKg == kStockThresholdKg) return cargo.amount < stockCutoff;
     if (thresholdKg == 0 || !(cargo.amount < thresholdKg * 0.001f) ||
         !(batch > 0 && cargo.amount + batch <= resourceLimit(storage, cargo))) return false;
 

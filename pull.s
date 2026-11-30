@@ -1,15 +1,19 @@
 .intel_syntax noprefix
 .text
-.globl stockroomPullBridge
 
-# The shop loop has an aligned stack at this point. Save the volatile
-# registers across the helper and pass its decision to the original jbe.
-.seh_proc stockroomPullBridge
-stockroomPullBridge:
+# Each site has a 16-byte-aligned stack. Keep the volatile registers live
+# across the Win64 helper and use its result for the original jbe decision.
+.macro save_site name
+    .globl stockroom\name\()Bridge
+    .seh_proc stockroom\name\()Bridge
+stockroom\name\()Bridge:
     sub rsp, 0xc0
     .seh_stackalloc 0xc0
     .seh_endprologue
-    mov [rsp + 0x20], rax
+.endm
+
+.macro save_registers
+    mov [rsp + 0x58], rax
     mov [rsp + 0x28], rcx
     mov [rsp + 0x30], rdx
     mov [rsp + 0x38], r8
@@ -22,9 +26,12 @@ stockroomPullBridge:
     movaps [rsp + 0x90], xmm3
     movaps [rsp + 0xa0], xmm4
     movaps [rsp + 0xb0], xmm5
-    lea rdx, [rdi + r8]
-    movaps xmm2, xmm6
-    movaps xmm3, xmm7
+.endm
+
+.macro decide building, batch, cutoff
+    mov [rsp + 0x20], \building
+    movaps xmm2, \batch
+    movaps xmm3, \cutoff
     call stockroomShouldPull
     test eax, eax
     movaps xmm5, [rsp + 0xb0]
@@ -39,7 +46,49 @@ stockroomPullBridge:
     mov r8, [rsp + 0x38]
     mov rdx, [rsp + 0x30]
     mov rcx, [rsp + 0x28]
-    mov rax, [rsp + 0x20]
+    mov rax, [rsp + 0x58]
     lea rsp, [rsp + 0xc0]
-    jmp qword ptr [rip + stockroomPullResume]
+.endm
+
+.macro retail_site name, building, base, index
+    save_site \name
+    movss xmm0, [\base + \index + 0xc]
+    addss xmm0, xmm7
+    save_registers
+    lea rdx, [\base + \index]
+    decide \building, xmm6, xmm0
+    jmp qword ptr [rip + stockroom\name\()Resume]
+    .seh_endproc
+.endm
+
+retail_site Shop, r14, rdi, r8
+retail_site Pub, rbx, r8, rsi
+
+# The shorter comparisons are patched with their adjacent jbe. Recreate
+# the cargo pointer load and dispatch to the two original branch targets.
+.macro fixed_site name, building, base, index, cutoff
+    save_site \name
+    mov \base, [rcx]
+    save_registers
+    lea rdx, [\base + \index]
+    decide \building, xmm6, \cutoff
+    jbe 1f
+    jmp qword ptr [rip + stockroom\name\()Resume]
+1:
+    jmp qword ptr [rip + stockroom\name\()Skip]
+    .seh_endproc
+.endm
+
+fixed_site Orphanage, rsi, r8, rdi, xmm7
+fixed_site Prison, rsi, r8, rdi, xmm7
+fixed_site Hotel, r14, rax, rbx, xmm13
+
+save_site Packing
+    mov rcx, [r8]
+    addss xmm1, [rdi + rcx + 0xc]
+    save_registers
+    lea rdx, [rdi + rcx]
+    mov rcx, r8
+    decide rbx, xmm6, xmm1
+    jmp qword ptr [rip + stockroomPackingResume]
 .seh_endproc

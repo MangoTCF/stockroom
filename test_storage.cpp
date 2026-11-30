@@ -20,7 +20,8 @@ int main()
 
     assert(!pullAllowed(storage, stock, 0.1f, 0.25f, 250));
     stock.extra = 1.0f;
-    assert(pullAllowed(storage, stock, 0.1f, 0.25f, 250));
+    assert(pullAllowed(storage, stock, 0.1f, 1.25f, 250));
+    assert(!pullAllowed(storage, stock, 0.1f, 0.25f, 250));
     assert(!pullAllowed(storage, stock, 0.1f, 0.25f, 0));
     assert(!pullAllowed(storage, stock, 0.1f, 0.25f, 1000));
     assert(pullAllowed(storage, stock, 0.1f, 0.25f, 1500));

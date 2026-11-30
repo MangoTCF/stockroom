@@ -3,3 +3,14 @@ EXPORTS
     CreateDirectoryA
     GetPrivateProfileIntA
     WritePrivateProfileStringA
+    GetModuleFileNameA
+    CreateFileA
+    ReadFile
+    WriteFile
+    CloseHandle
+    DeleteFileA
+    MoveFileExA
+    AcquireSRWLockExclusive
+    ReleaseSRWLockExclusive
+    AcquireSRWLockShared
+    ReleaseSRWLockShared
