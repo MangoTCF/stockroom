@@ -8,3 +8,4 @@
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3848398706]Panel Foundry[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3773169177]TesmioLoader[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3848399620]The Republic Ledger[/url]
+Работает с Panel Foundry и [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3851990205]Republic UI[/url] (добавляет вкладку Stockroom в окно здания Republic UI).

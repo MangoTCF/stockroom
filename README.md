@@ -16,7 +16,7 @@ in kilograms, then set any resource that needs a different threshold.
 threshold for that building and resource. These preferences apply across
 republics.
 
-Open a supported building and click **restock settings** on its toolbar.
+Open a supported building and click **restock settings** on its toolbar (or open the **Stockroom** tab directly in [Republic UI](https://steamcommunity.com/sharedfiles/filedetails/?id=3851990205)).
 Use **…** to reach it when the toolbar spans multiple pages. The editor
 lists the goods eligible for restocking, with each row
 marked as inherited or local. **Use default** clears an override for an
